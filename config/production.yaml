@@ -1,0 +1,42 @@
+# Production configuration overrides
+
+# Inherit from default and override specific settings
+inherits: "default"
+
+model:
+  hmm:
+    n_iter: 200  # More iterations for production
+
+# Output publisher settings
+output:
+  publisher:
+    type: "kafka"  # Options: kafka, redis, file, rest
+    kafka:
+      broker: "${KAFKA_BROKER}"
+      topic: "regime-signals"
+      acks: "all"
+    redis:
+      url: "${REDIS_URL}"
+      channel: "regime:signals"
+    file:
+      path: "output/signals.jsonl"
+      rotate_size_mb: 100
+
+# Logging for production
+logging:
+  level: "WARNING"
+  format: "json"
+  structured: true
+
+# Scheduler settings
+scheduler:
+  enabled: true
+  trigger: "cron"
+  schedule: "0 16 * * 1-5"  # 4 PM ET on weekdays (market close)
+  timezone: "America/New_York"
+
+# Monitoring
+monitoring:
+  enabled: true
+  metrics_port: 9090
+  health_check_path: "/health"

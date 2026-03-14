@@ -1,0 +1,73 @@
+# Default configuration for regime detection system
+
+# Model parameters
+model:
+  type: "hmm"  # Options: hmm, markov_switching, kmeans, threshold, ensemble
+  hmm:
+    n_states: 3
+    covariance_type: "full"
+    n_iter: 100
+    random_state: 42
+  markov_switching:
+    n_regimes: 2
+    switching_variance: true
+    switching_trend: true
+  kmeans:
+    n_clusters: 4
+    n_init: 10
+  threshold:
+    vix_risk_off: 25
+    vix_crisis: 35
+    vol_percentile_high: 80
+    vol_percentile_low: 20
+
+# Feature windows
+features:
+  return_window: 1  # Daily returns
+  vol_window: 21  # 1-month realized vol
+  zscore_window: 252  # 1-year z-score
+  correlation_window: 63  # 3-month rolling correlation
+  momentum_window: 20  # Momentum lookback
+
+# Regime labels mapping
+regime_labels:
+  0: "RISK_ON"
+  1: "RISK_OFF"
+  2: "CRISIS"
+  3: "LOW_VOL"
+  4: "HIGH_VOL"
+  5: "TRANSITION"
+
+# Universe configuration
+universe:
+  equities:
+    - "SPY"   # S&P 500
+    - "QQQ"   # Nasdaq 100
+    - "IWM"   # Russell 2000
+    - "EEM"   # Emerging Markets
+  sectors:
+    - "XLF"   # Financials
+    - "XLK"   # Technology
+    - "XLE"   # Energy
+    - "XLV"   # Healthcare
+  rates:
+    - "TLT"   # 20+ Year Treasury
+    - "IEF"   # 7-10 Year Treasury
+    - "SHY"   # 1-3 Year Treasury
+  credit:
+    - "HYG"   # High Yield
+    - "LQD"   # Investment Grade
+  volatility:
+    - "VIX"   # CBOE Volatility Index
+    - "VIX3M" # 3-Month VIX
+    - "VVIX"  # Vol of Vol
+  commodities:
+    - "GLD"   # Gold
+    - "USO"   # Oil
+  forex:
+    - "DXY"   # US Dollar Index
+
+# Logging
+logging:
+  level: "INFO"
+  format: "json"  # Options: json, text

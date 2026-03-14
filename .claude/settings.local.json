@@ -1,0 +1,29 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(claude plugin install equity-research@financial-services-plugins 2>&1)",
+      "Bash(claude plugin install financial-analysis@financial-services-plugins 2>&1)",
+      "Bash(claude plugin install investment-banking@financial-services-plugins 2>&1)",
+      "Bash(claude plugin install private-equity@financial-services-plugins 2>&1)",
+      "Bash(claude plugin install wealth-management@financial-services-plugins 2>&1)",
+      "Bash(claude mcp:*)",
+      "Bash(cd /mnt/c/Users/dito_/claude-additional-models-mcp && npm install 2>&1)",
+      "Bash(cd /mnt/c/Users/dito_/claude-additional-models-mcp && timeout 5 node gemini/index.js 2>&1 || true)",
+      "WebSearch",
+      "WebFetch(domain:stockanalysis.com)",
+      "WebFetch(domain:corporate.exxonmobil.com)",
+      "Bash(gemini \"Explain the difference between async and sync programming in a easy-to-understand language for general educated audience\")",
+      "Bash(export GEMINI_API_KEY=AIzaSyB35M9FA2h5I_U0kLKclhQmZLQSA5-6hs4 && gemini \"Explain the difference between async and sync programming in a easy-to-understand language for general educated audience\")",
+      "Skill(glm-plan-usage:usage-query)",
+      "Skill(glm-plan-usage:usage-query-skill)",
+      "Read(//home/dito_krista/.npm/_npx/2f024689b4d0d3b0/node_modules/@z_ai/coding-helper/**)",
+      "Read(//home/dito_krista/.npm/_npx/**)",
+      "Read(//home/dito_krista/.chelper/**)",
+      "Bash(/home/dito_krista/.npm/_npx/2f024689b4d0d3b0/node_modules/.bin/chelper -h)",
+      "Bash(/home/dito_krista/.npm/_npx/2f024689b4d0d3b0/node_modules/.bin/chelper doctor:*)",
+      "Bash(find ~/.claude -name \"*.json\" -exec grep -l \"zai-mcp-server\\\\|glm\" {} \\\\; 2>/dev/null | head -10)",
+      "Bash(git init:*)",
+      "Bash(git add:*)"
+    ]
+  }
+}

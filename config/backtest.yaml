@@ -1,0 +1,37 @@
+# Backtest configuration
+
+inherits: "default"
+
+# Backtest date ranges
+backtest:
+  start_date: "2010-01-01"
+  end_date: "2024-12-31"
+  initial_train_years: 3  # First 3 years for initial model training
+
+# Walk-forward settings
+walk_forward:
+  train_window_years: 3
+  test_window_months: 1
+  refit_frequency_months: 3  # Refit every 3 months
+
+# Evaluation metrics
+evaluation:
+  metrics:
+    - "regime_stability"
+    - "transition_frequency"
+    - "regime_conditional_sharpe"
+    - "model_concordance"
+  benchmark_regime: "buy_hold"
+
+# Output settings for backtest
+output:
+  publisher:
+    type: "file"
+    file:
+      path: "backtest/results/"
+      format: "parquet"
+
+# Logging for backtest
+logging:
+  level: "DEBUG"
+  format: "text"
